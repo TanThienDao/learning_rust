@@ -126,6 +126,17 @@ impl Salad {
         }
         false // No duplicates
     }
+    pub fn has_duplicate_vegetables_version2(&self) -> bool {
+        self.vegetables
+            .clone()
+            .into_iter()
+            .fold(HashSet::<Vegetable>::new(), |mut data, veg| {
+                data.insert(veg);
+                data
+            })
+            .len()
+            < self.vegetables.len()
+    }
 }
 
 #[cfg(test)]
@@ -185,5 +196,9 @@ mod tests {
     fn test_salad_has_duplicate_vegetables(salad_with_duplicates: Salad) {
         let salad = salad_with_duplicates;
         assert!(salad.has_duplicate_vegetables());
+    }
+    #[rstest]
+    fn test_salad_has_duplicate_vegetables_v2(salad_with_duplicates: Salad) {
+        assert!(salad_with_duplicates.has_duplicate_vegetables_version2());
     }
 }
