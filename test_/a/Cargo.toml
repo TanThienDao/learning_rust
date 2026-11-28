@@ -1,0 +1,8 @@
+[package]
+name = "a"
+version = "0.1.0"
+edition = "2024"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+rstest = "0.29.0"
